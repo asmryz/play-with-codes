@@ -5,5 +5,8 @@ if ! code-server --list-extensions | grep -q "ms-vscode.cpptools"; then
     code-server --install-extension ms-vscode.cpptools || true
 fi
 
+# Start SSH server
+/usr/sbin/sshd
+
 # Start code-server normally
-exec code-server "$@"
+exec code-server /home/asim/projects "$@"
